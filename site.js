@@ -53,15 +53,16 @@
     return inList ? `<a class="speaker" href="abstracts.html#${id(person)}" title="${label} · Talk and abstract">${label}</a>` : label;
   }
   document.title = (page==='index' ? '' : pages[page]+' | ') + fullName + ' ' + year;
-  const map = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([d.venue,d.address || d.city].filter(Boolean).join(', '));
-  const venue = `<a href="${map}" class="venue" title="${escape(d.address || d.city)}">${join(d.room,d.venue,d.city)}</a>`;
+  const venueUrl = /^https:\/\//i.test(d.venueUrl) ? d.venueUrl :
+    'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([d.venue,d.address || d.city].filter(Boolean).join(', '));
+  const venue = `<a href="${escape(venueUrl)}" class="venue" title="Venue information">${join(d.room,d.venue)}</a>`;
   document.querySelector('header').innerHTML = `<div class="wrap head">
     <div class="top">${brand}<nav aria-label="Main">${nav}</nav></div>
     <div class="meta"><time datetime="${escape(d.date)}">${escape(longDate)}</time>${venue}</div>
   </div>`;
   const mail = email => email ? `<a class="textlink email" href="mailto:${escape(email.replace(/\s+at\s+/i,'@'))}">${escape(email)}</a>` : '';
   const notice = d.tentative ? 'Tentative · All times in KST (UTC+9)' : 'All times in KST (UTC+9)';
-  const mathText = text => escape(text)
+  const mathText = text => escape(text).replaceAll('--', '–')
     .replaceAll('$\\alpha$', '<math><mi>α</mi></math>')
     .replace(/\$([A-Za-z])\^\{?(\d+)\}?\$/g, '<math><msup><mi>$1</mi><mn>$2</mn></msup></math>');
   function home() {
@@ -86,7 +87,7 @@
         <span class="sponsor-logo"><img src="assets/sponsors/${file}" alt="${escape(label)}" title="${escape(label)}"></span>
       </li>`;
     }).join('');
-    const poster = 'assets/YSA-PDE-Workshop-2026-Poster.pdf';
+    const poster = 'assets/YSA-PDE-Workshop-2026-Poster.pdf?v=21F';
     return `<div class="wrap columns">
       ${registration ? `<section class="registration"><h2>Registration</h2>${registration}</section>` : ''}
       <section class="invited" aria-labelledby="speakers"><h2 id="speakers">Invited Speakers</h2>${speakers ? `<ul>${speakers}</ul>` : '<p>To be announced</p>'}</section>
@@ -95,8 +96,8 @@
       <figure class="poster" id="poster">
         <a class="poster-view" href="${poster}" target="_blank" rel="noopener"
            aria-label="Open the YSA PDE Workshop poster in a new tab (PDF)">
-          <img src="assets/YSA-PDE-Workshop-2026-Poster.svg" width="297" height="420"
-               alt="YSA PDE Workshop, December 21, 2026 at L7 HONGDAE, Seoul. Invited speakers, organizers and sponsors."
+          <img src="assets/YSA-PDE-Workshop-2026-Poster.svg?v=21F" width="297" height="420"
+               alt="YSA PDE Workshop, December 21, 2026 at Talk &amp; Play (21F), L7 HONGDAE. Invited speakers, organizers and sponsors."
                loading="lazy" decoding="async">
         </a>
         <figcaption>
