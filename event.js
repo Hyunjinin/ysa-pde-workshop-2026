@@ -100,7 +100,7 @@ window.WORKSHOP = {
     {
       "title": "Coffee Break",
       "start": "15:20",
-      "end": "15:40"
+      "end": "15:50"
     },
     {
       "start": "15:50",
