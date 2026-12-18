@@ -67,7 +67,7 @@ window.WORKSHOP = {
     },
     {
       "title": "Lunch",
-      "start": "12:10",
+      "start": "12:00",
       "end": "13:30"
     },
     {
@@ -99,12 +99,12 @@ window.WORKSHOP = {
     },
     {
       "title": "Coffee Break",
-      "start": "15:30",
-      "end": "15:50"
+      "start": "15:20",
+      "end": "15:40"
     },
     {
-      "start": "16:00",
-      "end": "16:30",
+      "start": "15:50",
+      "end": "16:20",
       "title": "",
       "abstract": "",
       "speaker": "Deokwoo Lim",
@@ -112,8 +112,8 @@ window.WORKSHOP = {
       "homepage": "https://sites.google.com/view/dwlim/"
     },
     {
-      "start": "16:40",
-      "end": "17:10",
+      "start": "16:30",
+      "end": "17:00",
       "title": "All well-posedness is the stability of Biot–Savart law",
       "abstract": "One of the first questions we ask about an evolution equation is whether its initial value problem is well posed. Do solutions exist, are they unique, and do they depend continuously on the initial data? For inviscid fluid equations, a common approach to existence is to estimate the velocity field, derive uniform bounds on approximate solutions, and use compactness to pass to the limit. Uniqueness and continuous dependence have often been established through stability estimates that control how differences between solutions evolve. Can a single estimate suffice for both constructing solutions and comparing them?\n\nIn this talk, we show that for a class of inviscid active scalar equations, Hadamard well-posedness follows from the stability of the velocity operator under measure-preserving rearrangements. The framework covers the two-dimensional Euler equations with initial vorticity in the Yudovich class, as well as the $\\alpha$-SQG, SQG, and IPM equations with initial data in subcritical Hölder spaces. It also extends to the three-dimensional Euler equations with initial vorticity in subcritical Hölder spaces.",
       "speaker": "Seungjae Lee",
