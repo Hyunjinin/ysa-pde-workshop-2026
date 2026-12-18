@@ -55,7 +55,8 @@
   document.title = (page==='index' ? '' : pages[page]+' | ') + fullName + ' ' + year;
   const venueUrl = /^https:\/\//i.test(d.venueUrl) ? d.venueUrl :
     'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([d.venue,d.address || d.city].filter(Boolean).join(', '));
-  const venue = `<a href="${escape(venueUrl)}" class="venue" title="Venue information">${join(d.room,d.venue)}</a>`;
+  const venueLink = `href="${escape(venueUrl)}" target="_blank" rel="noopener noreferrer" title="Open venue details in a new tab"`;
+  const venue = `<a ${venueLink} class="venue">${join(d.room,d.venue)}</a>`;
   document.querySelector('header').innerHTML = `<div class="wrap head">
     <div class="top">${brand}<nav aria-label="Main">${nav}</nav></div>
     <div class="meta"><time datetime="${escape(d.date)}">${escape(longDate)}</time>${venue}</div>
@@ -94,12 +95,15 @@
       ${list || d.contact ? `<section id="contact"><h2>Organizers</h2>${list}${d.contact ? mail(d.contact):''}</section>`:''}
       ${sponsors ? `<section class="sponsors"><h2>Sponsors</h2><ul lang="ko">${sponsors}</ul></section>` : ''}
       <figure class="poster" id="poster">
-        <a class="poster-view" href="${poster}" target="_blank" rel="noopener"
-           aria-label="Open the YSA PDE Workshop poster in a new tab (PDF)">
-          <img src="assets/YSA-PDE-Workshop-2026-Poster.svg?v=21F" width="297" height="420"
-               alt="YSA PDE Workshop, December 21, 2026 at Talk &amp; Play (21F), L7 HONGDAE. Invited speakers, organizers and sponsors."
-               loading="lazy" decoding="async">
-        </a>
+        <div class="poster-sheet">
+          <a class="poster-view" href="${poster}" target="_blank" rel="noopener"
+             aria-label="Open the YSA PDE Workshop poster in a new tab (PDF)">
+            <img src="assets/YSA-PDE-Workshop-2026-Poster.svg?v=21F" width="297" height="420"
+                 alt="YSA PDE Workshop, December 21, 2026 at Talk &amp; Play (21F), L7 HONGDAE. Invited speakers, organizers and sponsors."
+                 loading="lazy" decoding="async">
+          </a>
+          <a class="poster-venue" ${venueLink} aria-label="Open Talk &amp; Play venue details in a new tab"></a>
+        </div>
         <figcaption>
           <a class="poster-download" href="${poster}" download="YSA-PDE-Workshop-2026-Poster.pdf">
             ${icon('document')}<span>Download poster (PDF)</span>

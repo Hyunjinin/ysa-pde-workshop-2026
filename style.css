@@ -23,14 +23,14 @@ button{font:inherit;letter-spacing:inherit;background:none;padding:0;border:0;cu
 .top,nav,.meta,.tools,.abstract-toggle,.abstract-label{display:flex;align-items:baseline}
 .top{flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
 .brand{font-size:clamp(2.1rem,4.2vw,3.25rem);font-weight:690;line-height:1.14;letter-spacing:-.055em;color:var(--navy)}
-.brand a,.venue{color:inherit}
+.brand a{color:inherit}
 .brand a,nav a{text-decoration:none}
 nav{gap:1.7rem;flex-wrap:wrap}
 nav a{white-space:nowrap;font-weight:500;font-size:.97rem;color:var(--body);padding-block:.3rem}
 nav [aria-current],nav a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:.44rem;text-decoration-thickness:1.5px}
 nav [aria-current]{font-weight:650}
 .meta{flex-wrap:wrap;gap:.45rem 0;margin-top:1.22rem;font-size:1.07rem;letter-spacing:-.018em}
-.venue{margin-left:1.3rem;display:flex;align-items:center}
+.venue{margin-left:1.3rem;display:flex;align-items:center;min-height:2rem;font-weight:520;text-decoration-color:currentColor}
 .venue:before{content:"";width:1px;background:var(--rule);height:1em;margin-right:1.3rem}
 main{padding-block:2.4rem 4rem}
 .columns{display:grid;grid-template-columns:1.48fr 1fr;gap:2.6rem 6%}
@@ -58,7 +58,11 @@ main{padding-block:2.4rem 4rem}
 .sponsor-logo img{display:block;width:100%;height:auto;max-height:4.35rem;object-fit:contain}
 @media screen and (prefers-color-scheme:dark){.sponsors ul{padding:1.05rem 1.35rem}}
 .poster{grid-column:1/-1;margin:0;border-top:1px solid var(--rule);padding-top:clamp(1.8rem,4vw,2.6rem);text-align:center}
-.poster-view{display:block;width:min(100%,38rem);width:min(100%,clamp(30rem,61svh,38rem));margin-inline:auto;outline-offset:5px;cursor:zoom-in}
+.poster-sheet{position:relative;width:min(100%,38rem);width:min(100%,clamp(30rem,61svh,38rem));margin-inline:auto}
+.poster-view{display:block;outline-offset:5px;cursor:zoom-in}
+/* The Place row in the A3 poster, scaled with the artwork. */
+.poster-venue{position:absolute;left:4%;width:60%;top:17.85%;height:4.4%;min-height:22px}
+.poster-venue:hover,.poster-venue:focus-visible{outline:1px solid #fff;outline-offset:1px;background:#ffffff12}
 .poster-view img{display:block;width:100%;height:auto;background:white;box-shadow:0 0 0 1px var(--faint)}
 .poster figcaption{margin-top:.65rem}
 .poster-download{display:inline-flex;align-items:center;gap:.44rem;min-height:2.75rem;font-weight:560}
