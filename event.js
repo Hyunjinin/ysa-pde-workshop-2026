@@ -50,8 +50,8 @@ window.WORKSHOP = {
     {
       "start": "10:50",
       "end": "11:20",
-      "title": "",
-      "abstract": "",
+      "title": "Remarks on the nonrelativistic limit of the Chern–Simons–Higgs system",
+      "abstract": "In 1990, Jackiw and Pi formally derived the Chern–Simons–Schrödinger system as the nonrelativistic limit of the Chern–Simons–Higgs system. In this talk, we rigorously justify this limit under the Coulomb gauge condition. We extend earlier convergence results obtained under higher regularity assumptions to the natural finite-energy setting. After removing the fast relativistic oscillation by modulation, we introduce a covariant auxiliary variable that reveals the limiting Schrödinger structure and provides the time regularity needed for compactness. Combining this formulation with uniform energy estimates and spatial tail control, we establish strong convergence of the modulated matter field and the gauge potentials.",
       "speaker": "Bora Moon",
       "affiliation": "Yonsei University",
       "homepage": "https://boramoon.notion.site/"
@@ -59,8 +59,8 @@ window.WORKSHOP = {
     {
       "start": "11:30",
       "end": "12:00",
-      "title": "",
-      "abstract": "",
+      "title": "Jean Leray’s 1934 work and its legacy",
+      "abstract": "In this talk, we revisit Jean Leray’s seminal 1934 work on the incompressible Navier-Stokes equations, a milestone in both fluid dynamics and the theory of nonlinear partial differential equations. We review his construction of global weak solutions and his analysis of their structure. We then discuss how far we have come in answering the questions raised by Jean Leray.",
       "speaker": "Jaeyong Shin",
       "affiliation": "Yonsei University",
       "homepage": "https://sites.google.com/view/jaeyong-shin"
@@ -105,8 +105,8 @@ window.WORKSHOP = {
     {
       "start": "15:50",
       "end": "16:20",
-      "title": "",
-      "abstract": "",
+      "title": "An enhanced support confinement result for non-negative vorticities of axisymmetric Euler flow without swirl",
+      "abstract": "We are considering the time evolution of the radial size of the compact support of non-negative and bounded vorticities of incompressible Euler equations in $\\mathbb{R}^3$ with axisymmetry and without swirl. We prove that the size has the bound $O(t^{1/4})$. The key idea is to obtain a convolution inequality for higher order moments, which is motivated by the recent work of Cao-Fan-Wang(arXiv:2609.16869) for the 2D case.",
       "speaker": "Deokwoo Lim",
       "affiliation": "Korea Institute for Advanced Study",
       "homepage": "https://sites.google.com/view/dwlim/"

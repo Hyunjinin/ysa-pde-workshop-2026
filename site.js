@@ -65,6 +65,8 @@
   const notice = d.tentative ? 'Tentative · All times in KST (UTC+9)' : 'All times in KST (UTC+9)';
   const mathText = text => escape(text).replaceAll('--', '–')
     .replaceAll('$\\alpha$', '<math><mi>α</mi></math>')
+    .replace(/\$\\mathbb\{R\}\^\{?(\d+)\}?\$/g, '<math><msup><mi mathvariant="normal">ℝ</mi><mn>$1</mn></msup></math>')
+    .replace(/\$O\(t\^\{(\d+)\/(\d+)\}\)\$/g, '<math><mi>O</mi><mo>(</mo><msup><mi>t</mi><mrow><mn>$1</mn><mo>/</mo><mn>$2</mn></mrow></msup><mo>)</mo></math>')
     .replace(/\$([A-Za-z])\^\{?(\d+)\}?\$/g, '<math><msup><mi>$1</mi><mn>$2</mn></msup></math>');
   function home() {
     const registration = /^https?:\/\//i.test(d.registrationUrl)
