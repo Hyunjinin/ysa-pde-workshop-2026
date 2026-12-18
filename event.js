@@ -10,7 +10,7 @@ window.WORKSHOP = {
   "registration": "",
   "registrationUrl": "",
   "contact": "",
-  "tentative": true,
+  "tentative": false,
   "organisers": [
     {
       "name": "Youseung Cho",
