@@ -65,6 +65,9 @@
   const notice = d.tentative ? 'Tentative · All times in KST (UTC+9)' : 'All times in KST (UTC+9)';
   const mathText = text => escape(text).replaceAll('--', '–')
     .replaceAll('$\\alpha$', '<math><mi>α</mi></math>')
+    .replaceAll('$(1+u)^{m-1}$', '<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>u</mi><mo>)</mo></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></math>')
+    .replaceAll('$0&lt;m&lt;1$', '<math><mn>0</mn><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mn>1</mn></math>')
+    .replaceAll('$n\\ge 2$', '<math><mi>n</mi><mo>≥</mo><mn>2</mn></math>')
     .replace(/\$\\mathbb\{R\}\^\{?(\d+)\}?\$/g, '<math><msup><mi mathvariant="normal">ℝ</mi><mn>$1</mn></msup></math>')
     .replace(/\$O\(t\^\{(\d+)\/(\d+)\}\)\$/g, '<math><mi>O</mi><mo>(</mo><msup><mi>t</mi><mrow><mn>$1</mn><mo>/</mo><mn>$2</mn></mrow></msup><mo>)</mo></math>')
     .replace(/\$([A-Za-z])\^\{?(\d+)\}?\$/g, '<math><msup><mi>$1</mi><mn>$2</mn></msup></math>');

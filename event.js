@@ -41,8 +41,8 @@ window.WORKSHOP = {
     {
       "start": "10:10",
       "end": "10:40",
-      "title": "",
-      "abstract": "",
+      "title": "Arbitrarily Fast Blow-up in Repulsive Chemotaxis with Signal Consumption",
+      "abstract": "Cells that consume a signal and move away from it can still accumulate at the centre of a ball. We study a parabolic–elliptic system with diffusion coefficient $(1+u)^{m-1}$, $0<m<1$, in dimension $n\\ge 2$. Even with the total mass and positive boundary supply fixed, we can choose smooth radial initial data so that blow-up occurs before any prescribed positive time. For both Dirichlet and Robin signal conditions, the centre is the only blow-up point in our construction.\n\nThe main result is joint work with Jaewook Ahn.",
       "speaker": "Dongkwang Kim",
       "affiliation": "UNIST",
       "homepage": ""
