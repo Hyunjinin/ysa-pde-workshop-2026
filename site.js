@@ -30,7 +30,6 @@
   const pages = {index:'Home', abstracts:'Programs'};
   const heading = page === 'index' ? 'h1' : 'div';
   const brand = `<${heading} class="brand"><a href="index.html">${escape(fullName)}</a></${heading}>`;
-  const printer = '<button type="button" data-print>Print</button>';
   const nav = Object.entries(pages).map(([key, label]) =>
     `<a href="${key}.html"${key===page?' aria-current="page"':''}>${label}</a>`).join('');
   const bySurname = name => {
@@ -140,12 +139,11 @@
   }
   function programs() {
     return `<div class="wrap inside">
-      <div class="tools"><h1>${pages.abstracts}</h1><small>${notice}</small>${printer}</div>
+      <div class="tools"><h1>${pages.abstracts}</h1><small>${notice}</small></div>
       ${slots.map(programSlot).join('') || '<p>To be announced</p>'}
     </div>`;
   }
   main.innerHTML = page === 'index' ? home() : programs();
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
   main.querySelectorAll('.abstract-toggle').forEach(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     button.addEventListener('click', () => {

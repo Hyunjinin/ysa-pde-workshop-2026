@@ -68,8 +68,7 @@ main{padding-block:2.4rem 4rem}
 .poster-download{display:inline-flex;align-items:center;gap:.44rem;min-height:2.75rem;font-weight:560}
 .poster-download svg{height:1.16em;width:1.16em;flex:none}
 .tools{gap:.5rem 1.5rem;flex-wrap:wrap;padding-bottom:1.3rem}
-.tools small,.tools button{font-size:.93rem}
-.tools button{margin-left:auto}
+.tools small{font-size:.93rem}
 .slot{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1.5rem;align-items:start;padding:1.15rem 0;border-top:1px solid var(--faint)}
 .time{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:520;white-space:nowrap;font-size:1rem}
 .time time{display:inline-block}
@@ -134,7 +133,7 @@ article:target{border-top-color:var(--link)}
   .wrap{width:100%}
   .head{padding:0 0 1rem}
   .brand{font-size:2rem}
-  nav,.skip,.poster,[data-print]{display:none}
+  nav,.skip,.poster{display:none}
   main{padding:1rem 0 0}
   a,.abstract-toggle{text-decoration:none}
   .slot{padding:.58rem 0;break-inside:avoid}
