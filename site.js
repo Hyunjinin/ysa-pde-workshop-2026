@@ -1,12 +1,6 @@
 'use strict';
-(() => {
-  const d = window.WORKSHOP;
-  const main = document.querySelector('main');
-  if (!d) {
-    main.textContent = 'Workshop information could not be loaded. Please check event.js.';
-    return;
-  }
-  const page = document.body.dataset.page;
+
+function workshopView(d, page, staticPage = false) {
   const escape = value => String(value ?? '').replace(/[&<>"']/g,
     c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const icons = {
@@ -51,12 +45,11 @@
     }
     return inList ? `<a class="speaker" href="abstracts.html#${id(person)}" title="${label} · Talk and abstract">${label}</a>` : label;
   }
-  document.title = (page==='index' ? '' : pages[page]+' | ') + fullName + ' ' + year;
   const venueUrl = /^https:\/\//i.test(d.venueUrl) ? d.venueUrl :
     'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([d.venue,d.address || d.city].filter(Boolean).join(', '));
   const venueLink = `href="${escape(venueUrl)}" target="_blank" rel="noopener noreferrer" title="Open venue details in a new tab"`;
   const venue = `<a ${venueLink} class="venue">${join(d.room,d.venue)}</a>`;
-  document.querySelector('header').innerHTML = `<div class="wrap head">
+  const header = `<div class="wrap head">
     <div class="top">${brand}<nav aria-label="Main">${nav}</nav></div>
     <div class="meta"><time datetime="${escape(d.date)}">${escape(longDate)}</time>${venue}</div>
   </div>`;
@@ -125,13 +118,15 @@
     const abstract = t.abstract?.trim();
     const panelId = id(t) + '-abstract';
     const title = t.title ? mathText(t.title) : 'Title TBA';
-    const details = abstract
-      ? `<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="${panelId}">
-           <span>${title}</span>
-           <span class="abstract-label">Abstract ${icon('chevron')}</span>
-         </button>
-         <div id="${panelId}" class="abstract-body" hidden>${abstract.split(/\n\s*\n/).map(a=>`<p class="abstract">${mathText(a)}</p>`).join('')}</div>`
-      : `${t.title ? `<p class="talk-title">${title}</p>` : ''}<p class="forthcoming">${t.title?'Abstract TBA':'Title and abstract TBA'}</p>`;
+    const content = abstract && abstract.split(/\n\s*\n/).map(a=>`<p class="abstract">${mathText(a)}</p>`).join('');
+    const summary = `<span>${title}</span><span class="abstract-label">Abstract ${icon('chevron')}</span>`;
+    // Native disclosure remains usable if JavaScript is disabled or unavailable.
+    const details = !abstract
+      ? `${t.title ? `<p class="talk-title">${title}</p>` : ''}<p class="forthcoming">${t.title?'Abstract TBA':'Title and abstract TBA'}</p>`
+      : staticPage
+        ? `<details><summary class="abstract-toggle">${summary}</summary><div class="abstract-body">${content}</div></details>`
+        : `<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="${panelId}">${summary}</button>
+           <div id="${panelId}" class="abstract-body" hidden>${content}</div>`;
     return `<article id="${id(t)}" tabindex="-1" class="slot${t.title||abstract?'':' pending'}">
       <div class="time">${time(t)}</div>
       <div class="session"><h2 class="author">${who}</h2>${details}</div>
@@ -143,7 +138,79 @@
       ${slots.map(programSlot).join('') || '<p>To be announced</p>'}
     </div>`;
   }
-  main.innerHTML = page === 'index' ? home() : programs();
+  // Keep the HTML snapshot and the live, editable workshop in sync.
+  const base = 'https://hyunjinin.github.io/ysa-pde-workshop-2026/';
+  const homePage = page === 'index';
+  const url = homePage ? base : base + 'abstracts.html';
+  const eventName = fullName + ' ' + year;
+  const title = homePage ? eventName : 'Programs | ' + eventName;
+  const date = new Date(d.date + 'T12:00:00').toLocaleDateString('en-GB',
+    {day:'numeric', month:'long', year:'numeric'});
+  const place = [d.room, d.venue].filter(Boolean).join(', ');
+  const description = homePage
+    ? eventName + ' on ' + date + ' at ' + place + '. Invited speakers, organizers and the program for the workshop on partial differential equations.'
+    : 'Schedule, talk titles and abstracts for ' + eventName + ' on ' + date + ' at ' + place + '. All times are in KST.';
+  const image = base + 'assets/workshop-poster.png';
+  const person = p => ({
+    '@type': 'Person', name: p.speaker || p.name,
+    ...(p.affiliation && {affiliation: {'@type':'Organization', name:p.affiliation}}),
+    ...(/^https?:\/\//i.test(p.homepage) && {url:p.homepage})
+  });
+  const eventId = base + '#workshop';
+  const start = slots.find(t => t.start)?.start;
+  const schema = homePage ? {
+    '@context': 'https://schema.org', '@type': 'Event', '@id': eventId,
+    name: eventName, description, url, image,
+    startDate: start ? d.date + 'T' + start + ':00+09:00' : d.date,
+    eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type':'Place', name: place, url: venueUrl,
+      address: d.address === '141, Yanghwa-ro, Mapo-gu, Seoul, South Korea'
+        ? {'@type':'PostalAddress', streetAddress:'141, Yanghwa-ro, Mapo-gu', addressLocality:'Seoul', addressCountry:'KR'}
+        : d.address || d.city
+    },
+    organizer: organizers.map(person), performer: talks.map(person)
+  } : {
+    '@context': 'https://schema.org', '@type': 'WebPage', name: title,
+    description, url, about: {'@id':eventId}
+  };
+  return {title, header, body: homePage ? home() : programs(), description, url, image, schema};
+}
+
+function setWorkshopPage(doc, view) {
+  doc.title = view.title;
+  doc.querySelector('header').innerHTML = view.header;
+  doc.querySelector('main').innerHTML = view.body;
+  const tags = {
+    'description': view.description, 'og:description': view.description,
+    'og:type': 'website', 'og:title': view.title, 'og:url': view.url,
+    'og:image': view.image, 'og:image:alt': view.title.replace(/^Programs \| /, '') + ' poster',
+    'robots': 'index, follow, max-image-preview:large'
+  };
+  for (const [key, value] of Object.entries(tags)) {
+    const attr = key.startsWith('og:') ? 'property' : 'name';
+    let tag = doc.head.querySelector('meta['+attr+'="'+key+'"]');
+    if (!tag) {
+      tag = doc.createElement('meta');
+      tag.setAttribute(attr, key);
+      doc.head.append(tag);
+    }
+    tag.content = value;
+  }
+  let data = doc.head.querySelector('script[type="application/ld+json"]');
+  if (!data) {
+    data = doc.createElement('script');
+    data.type = 'application/ld+json';
+    doc.head.append(data);
+  }
+  data.textContent = JSON.stringify(view.schema,null,2).replace(/</g, '\\u003c');
+}
+
+function setupWorkshop() {
+  const page = document.body.dataset.page;
+  if (!window.WORKSHOP || !['index','abstracts'].includes(page)) return;
+  setWorkshopPage(document, workshopView(window.WORKSHOP, page));
+  const main = document.querySelector('main');
   main.querySelectorAll('.abstract-toggle').forEach(button => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     button.addEventListener('click', () => {
@@ -152,5 +219,7 @@
     });
   });
   const target = document.getElementById(location.hash.slice(1));
-  if (target) document.fonts.ready.then(() => target.scrollIntoView());
-})();
+  if (target) document.fonts?.ready.then(() => target.scrollIntoView());
+}
+
+if (typeof document !== 'undefined') setupWorkshop();
